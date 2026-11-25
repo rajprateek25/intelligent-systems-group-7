@@ -1,0 +1,78 @@
+\section{Design: Data Structures, Models and Assumptions}\label{sec:design}
+
+\subsection{Problem model and data structures}
+The JSON files list resources and jobs with operations (\texttt{index}, \texttt{duration},
+\texttt{resource}). On loading we (a) sort operations by \texttt{index} rather than trusting the file
+order, (b) re-map resource ids to $0..m-1$ and (c) store all operations in \emph{flat} integer arrays
+indexed by a global operation id $o$:
+\[
+\texttt{job\_of}[o],\ \texttt{pos\_of}[o],\ \texttt{machine}[o],\ \texttt{dur}[o],\qquad
+\texttt{job\_first}[j]\ \text{(CSR-style offsets, length } n{+}1).
+\]
+\emph{Why flat arrays instead of \texttt{Job}/\texttt{Operation} objects?}
+Three reasons. First, derived quantities become one-line vectorised expressions, e.g.\ the job work
+$P_j$ is \texttt{np.add.reduceat(dur, job\_first[:-1])} and the machine load a \texttt{bincount};
+the assignment explicitly asks for numpy vectorisation where sensible. Second, all algorithms speak
+the same ``language'' (an integer $o$), so a schedule from the GA can be handed to the tabu search
+without conversion of object graphs. Third, the inner loops of decoders are inherently sequential;
+for them we convert the arrays once into Python lists, which are about an order of magnitude faster
+to index element-wise than numpy arrays. Using numpy where it pays off and plain lists where it does not
+was a deliberate, measured decision (\cref{sec:impl}).
+
+The model supports jobs with different numbers of operations (the CSR offsets) even though all
+provided instances are rectangular. Machine availability is assumed to be permanent from $t=0$, which is
+what the data describes.
+
+\subsection{Due dates -- an assumption we had to make}
+The research questions of Part~1 mention EDD and tardiness, but the benchmark files contain no due dates.
+A common choice is the TWK rule $d_j=k\cdot P_j$ with a constant $k$. We rejected it after noticing that
+with a constant $k$ EDD becomes identical to ``shortest total job work first'' -- the comparison
+EDD vs.\ SPT would then measure nothing new. We therefore draw a tightness factor per job,
+\[
+d_j=\operatorname{round}(k_j\,P_j),\qquad k_j\sim\mathcal U(1.2,\,2.0),
+\]
+with a random generator seeded from the instance name, so every algorithm and every run sees the same
+due dates. The range is a judgement call: $k_j=1$ would equal the job's own minimal flow time
+(no waiting at all), so $k_j\in[1.2,2]$ grants each job between 20\,\% and 100\,\% waiting allowance.
+This is tight enough that every heuristic produces tardy jobs (\cref{tab:p1obj}), but loose enough that
+the rules can be told apart.
+
+\subsection{Solution representations}
+A \texttt{Schedule} -- one start time per operation -- is the common output of every algorithm.
+Internally, the algorithms work on two indirect representations:
+
+\begin{description}
+\item[Machine sequences] (Parts 3, 4, 6). One permutation of operations per machine, i.e.\ an orientation of the
+  disjunctive graph. A solution is evaluated by a longest-path computation (Kahn's topological sort,
+  $O(nm)$). Cycles are detected, so infeasible sequences are recognised immediately. This representation
+  gives access to the \emph{critical path}, which we need for N1/N5 neighbourhoods.
+\item[Operation-based permutation with repetition] (Part 5, lecture VL06). A chromosome is a sequence of
+  job ids in which job $j$ occurs once per operation; the $k$-th occurrence of $j$ stands for $o_{j,k}$.
+  \emph{Every} such permutation decodes to a feasible schedule, so crossover and mutation never need
+  repair or penalties -- this was the decisive argument against binary or random-key encodings,
+  which the lecture shows to produce invalid offspring.
+\end{description}
+
+Both representations can be converted into each other: sorting the operations of a schedule by start
+time gives a topological order, and replacing each operation by its job id gives a chromosome that
+decodes to the same schedule. This conversion is what makes the memetic algorithm of Part 6 possible
+without any extra machinery.
+
+\subsection{Decoders and the space of schedules}
+For permutations we implemented two decoders. The \emph{semi-active} decoder appends each operation
+at the earliest time its job and machine allow. The \emph{active} decoder additionally inserts an
+operation into an earlier idle gap on its machine if it fits (gap filling), which yields an
+\emph{active} schedule \cite{bierwirth1999}. Since at least one optimal schedule is always active
+\cite{giffler1960}, restricting the search to active schedules loses nothing but removes many
+dominated schedules. The same argument returns in three places: in the active schedule generation
+scheme of Part~1, as dominance rule of the CSP search in Part~2 and in the GA decoder in Part~5.
+
+\subsection{Limitations}
+\begin{itemize}
+\item Deterministic, static JSSP only: no release dates, setups, machine breakdowns or alternative routes
+  (the AND/OR-tree model of the lecture contains these, the benchmark data do not).
+\item Due dates are synthetic, so tardiness results depend on our generator and are not comparable with literature.
+\item Python is roughly two orders of magnitude slower than optimised C++ implementations from the literature.
+  We therefore compare methods by \emph{objective evaluations} rather than by seconds, and use time only as a
+  secondary indicator.
+\end{itemize}

@@ -1,0 +1,136 @@
+\begin{thebibliography}{10}
+
+\bibitem{adams1988}
+J.~Adams, E.~Balas, and D.~Zawack.
+\newblock The shifting bottleneck procedure for job shop scheduling.
+\newblock {\em Management Science}, 34(3):391--401, 1988.
+
+\bibitem{applegate1991}
+D.~Applegate and W.~Cook.
+\newblock A computational study of the job-shop scheduling problem.
+\newblock {\em ORSA Journal on Computing}, 3(2):149--156, 1991.
+
+\bibitem{baptiste2001}
+P.~Baptiste, C.~Le~Pape, and W.~Nuijten.
+\newblock {\em Constraint-Based Scheduling: Applying Constraint Programming to
+  Scheduling Problems}.
+\newblock Kluwer, 2001.
+
+\bibitem{bierwirth1995}
+C.~Bierwirth.
+\newblock A generalized permutation approach to job shop scheduling with
+  genetic algorithms.
+\newblock {\em OR Spektrum}, 17:87--92, 1995.
+
+\bibitem{bierwirth1999}
+C.~Bierwirth and D.~C. Mattfeld.
+\newblock Production scheduling and rescheduling with genetic algorithms.
+\newblock {\em Evolutionary Computation}, 7(1):1--17, 1999.
+
+\bibitem{bierwirth1996}
+C.~Bierwirth, D.~C. Mattfeld, and H.~Kopfer.
+\newblock On permutation representations for scheduling problems.
+\newblock In {\em Parallel Problem Solving from Nature -- PPSN IV}, volume 1141
+  of {\em LNCS}, pages 310--318. Springer, 1996.
+
+\bibitem{uolki}
+{Carl von Ossietzky Universität Oldenburg}.
+\newblock Leitfaden zum einsatz von generativer {KI} in studium und prüfungen.
+\newblock \url{https://uol.de/strategie-lehre/ki}.
+
+\bibitem{fisher1963}
+H.~Fisher and G.~L. Thompson.
+\newblock Probabilistic learning combinations of local job-shop scheduling
+  rules.
+\newblock In J.~F. Muth and G.~L. Thompson, editors, {\em Industrial
+  Scheduling}, pages 225--251. Prentice-Hall, 1963.
+
+\bibitem{gamma1994}
+E.~Gamma, R.~Helm, R.~Johnson, and J.~Vlissides.
+\newblock {\em Design Patterns: Elements of Reusable Object-Oriented Software}.
+\newblock Addison-Wesley, 1994.
+
+\bibitem{giffler1960}
+B.~Giffler and G.~L. Thompson.
+\newblock Algorithms for solving production-scheduling problems.
+\newblock {\em Operations Research}, 8(4):487--503, 1960.
+
+\bibitem{jsplib}
+{JSPLIB contributors}.
+\newblock {JSPLIB}: benchmark instances for the job shop scheduling problem.
+\newblock \url{https://github.com/tamy0612/JSPLIB}.
+\newblock Accessed 23.11.2026.
+
+\bibitem{kirkpatrick1983}
+S.~Kirkpatrick, C.~D. Gelatt, and M.~P. Vecchi.
+\newblock Optimization by simulated annealing.
+\newblock {\em Science}, 220(4598):671--680, 1983.
+
+\bibitem{lawrence1984}
+S.~Lawrence.
+\newblock Resource constrained project scheduling: an experimental
+  investigation of heuristic scheduling techniques (supplement).
+\newblock Technical report, Graduate School of Industrial Administration,
+  Carnegie-Mellon University, 1984.
+
+\bibitem{lundy1986}
+M.~Lundy and A.~Mees.
+\newblock Convergence of an annealing algorithm.
+\newblock {\em Mathematical Programming}, 34:111--124, 1986.
+
+\bibitem{moscato1989}
+P.~Moscato.
+\newblock On evolution, search, optimization, genetic algorithms and martial
+  arts: towards memetic algorithms.
+\newblock Technical Report C3P 826, Caltech Concurrent Computation Program,
+  1989.
+
+\bibitem{nowicki1996}
+E.~Nowicki and C.~Smutnicki.
+\newblock A fast taboo search algorithm for the job shop problem.
+\newblock {\em Management Science}, 42(6):797--813, 1996.
+
+\bibitem{panwalkar1977}
+S.~S. Panwalkar and W.~Iskander.
+\newblock A survey of scheduling rules.
+\newblock {\em Operations Research}, 25(1):45--61, 1977.
+
+\bibitem{pinedo2016}
+M.~L. Pinedo.
+\newblock {\em Scheduling: Theory, Algorithms, and Systems}.
+\newblock Springer, 5th edition, 2016.
+
+\bibitem{russell2021}
+S.~Russell and P.~Norvig.
+\newblock {\em Artificial Intelligence: A Modern Approach}.
+\newblock Pearson, 4th edition, 2021.
+
+\bibitem{storer1992}
+R.~H. Storer, S.~D. Wu, and R.~Vaccari.
+\newblock New search spaces for sequencing problems with application to job
+  shop scheduling.
+\newblock {\em Management Science}, 38(10):1495--1509, 1992.
+
+\bibitem{taillard1994}
+E.~D. Taillard.
+\newblock Parallel taboo search techniques for the job shop scheduling problem.
+\newblock {\em ORSA Journal on Computing}, 6(2):108--117, 1994.
+
+\bibitem{vanlaarhoven1992}
+P.~J.~M. van Laarhoven, E.~H.~L. Aarts, and J.~K. Lenstra.
+\newblock Job shop scheduling by simulated annealing.
+\newblock {\em Operations Research}, 40(1):113--125, 1992.
+
+\bibitem{yamada1992}
+T.~Yamada and R.~Nakano.
+\newblock A genetic algorithm applicable to large-scale job-shop problems.
+\newblock In {\em Parallel Problem Solving from Nature 2}, pages 281--290,
+  1992.
+
+\bibitem{zhang2005}
+C.~Zhang, P.~Li, Y.~Rao, and S.~Li.
+\newblock A new hybrid {GA/SA} algorithm for the job shop scheduling problem.
+\newblock In {\em Evolutionary Computation in Combinatorial Optimization
+  (EvoCOP 2005)}, volume 3448 of {\em LNCS}, pages 246--259. Springer, 2005.
+
+\end{thebibliography}

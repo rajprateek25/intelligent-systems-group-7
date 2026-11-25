@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{All methods on the core instances (stochastic methods: mean of 10 runs at the evaluation budget). $^*$ proven optimal. BKS: 55 / 930 / 656.}
+\label{tab:overall}
+\begin{tabular}{lrrrrrr}
+\toprule
+Method & ft06 & gap\% & ft10 & gap\% & abz7 & gap\% \\
+\midrule
+Best dispatching rule (non-delay) & 61 (MWKR) & 10.9 & 1074 (SPT) & 15.5 & 769 (MWKR) & 17.2 \\
+CSP branch \& bound (time limit) & 55$^*$ & 0.0 & 1041 & 11.9 & 769 & 17.2 \\
+Hill climbing, N1 from SPT & 72.0 & 30.9 & 1017.0 & 9.4 & 809.0 & 23.3 \\
+Simulated annealing (N1) & 58.2 & 5.8 & 979.3 & 5.3 & 730.7 & 11.4 \\
+Tabu search (N5) & 55.0 & 0.0 & 958.8 & 3.1 & 683.4 & 4.2 \\
+Genetic algorithm & 55.0 & 0.0 & 967.3 & 4.0 & 710.3 & 8.3 \\
+Memetic algorithm & 55.0 & 0.0 & 954.7 & 2.7 & 700.1 & 6.7 \\
+\bottomrule
+\end{tabular}
+\end{table}

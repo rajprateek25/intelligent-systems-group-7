@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Single-solution methods, 10 runs each, start solution SPT, evaluation budget 20k / 60k / 120k (ft06 / ft10 / abz7). gap = mean makespan vs.\ BKS.}
+\label{tab:p4main}
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Inst. & Algorithm & min & max & mean & median & var & gap \% & evals & time [s] \\
+\midrule
+ft06 & HC (N5) & 85 & 85 & 85.0 & 85.0 & 0.0 & 54.55 & 0.0k & 0.00 \\
+ & HC (insert) & 66 & 67 & 66.1 & 66.0 & 0.1 & 20.18 & 2.1k & 0.06 \\
+ & SA (N1) & 57 & 61 & 58.2 & 57.5 & 2.6 & 5.82 & 20.0k & 0.72 \\
+ & TS (N5) & 55 & 55 & 55.0 & 55.0 & 0.0 & 0.00 & 20.0k & 0.56 \\
+\midrule
+ft10 & HC (N5) & 1064 & 1064 & 1064.0 & 1064.0 & 0.0 & 14.41 & 0.0k & 0.00 \\
+ & HC (insert) & 1017 & 1017 & 1017.0 & 1017.0 & 0.0 & 9.35 & 2.1k & 0.10 \\
+ & SA (N1) & 945 & 1015 & 979.3 & 971.0 & 488.2 & 5.30 & 60.0k & 4.80 \\
+ & TS (N5) & 949 & 970 & 958.8 & 958.5 & 36.4 & 3.10 & 60.0k & 3.48 \\
+\midrule
+abz7 & HC (N5) & 828 & 828 & 828.0 & 828.0 & 0.0 & 26.22 & 0.1k & 0.01 \\
+ & HC (insert) & 808 & 846 & 817.4 & 813.0 & 142.9 & 24.60 & 5.2k & 0.67 \\
+ & SA (N1) & 702 & 765 & 730.7 & 728.0 & 360.5 & 11.39 & 120.0k & 26.42 \\
+ & TS (N5) & 677 & 690 & 683.4 & 684.5 & 18.0 & 4.18 & 120.0k & 20.03 \\
+\bottomrule
+\end{tabular}
+\end{table}

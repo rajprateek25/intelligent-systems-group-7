@@ -1,0 +1,82 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cleveref}
+
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=1pt,topsep=3pt}
+\graphicspath{{figures/}}
+\newcommand{\Cmax}{C_{\max}}
+\newcommand{\RQ}[1]{\textbf{RQ #1}}
+\newcommand{\ai}{\textsuperscript{\textsc{ai}}}
+
+\title{\vspace{-1cm}\textbf{Solving the Job Shop Scheduling Problem with\\ Heuristics, Constraint Satisfaction and Metaheuristics}\\[4pt]
+\large Intelligent Systems -- Portfolio Assignment, Winter Term 2026/27}
+\author{\textbf{Group 7}\\[4pt]
+Khushil Naishadh Dave \and Jithu Kennedy \and Shanmukh Pilla \and Prateek Raj\\[6pt]
+\small Carl von Ossietzky Universität Oldenburg \quad -- \quad Supervisor: M.\,Sc.\ Cem Yesil}
+\date{Submission: \today}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+\noindent
+We develop a modular Python system for the job shop scheduling problem (JSSP) and use it to
+study six families of solution methods on the 82 benchmark instances provided with the course:
+dispatching rules, constraint satisfaction with branch \& bound, hill climbing, simulated annealing,
+tabu search, a genetic algorithm and -- as optional extension -- a memetic algorithm.  Rather than
+treating each method in isolation, we ask which \emph{design decisions} make them work:
+the schedule generation scheme behind a dispatching rule, the dominance rule behind a CSP search,
+the use of the critical path in a neighbourhood, and the decoder behind a GA chromosome.
+All results are produced by scripts, the reported numbers are taken from these runs directly, and
+every stochastic method is evaluated on 10 independent runs with an equal budget of objective
+function evaluations.
+\end{abstract}
+
+\vspace{0.3cm}
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+\textbf{Statement on the use of generative AI.} Following the university's guideline on
+generative AI in studies and examinations, we disclose that generative AI (Claude, Anthropic)
+was used in this portfolio for the first version of the code, the experiment scripts, this report and the
+slides. The details -- which parts were AI-assisted and how the group checked and changed them --
+are listed in \cref{sec:ai}.}}
+
+\tableofcontents
+\newpage
+
+\input{sections/01_introduction}
+\input{sections/02_design}
+\input{sections/03_implementation}
+\input{sections/04_setup}
+\input{sections/05_part1}
+\input{sections/06_part2}
+\input{sections/07_part3}
+\input{sections/08_part4}
+\input{sections/09_part5}
+\input{sections/10_part6}
+\input{sections/11_discussion}
+\input{sections/12_ai_statement}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\appendix
+\input{sections/appendix}
+\end{document}

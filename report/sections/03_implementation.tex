@@ -1,0 +1,59 @@
+\section{Implementation: System Architecture}\label{sec:impl}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{architecture.pdf}
+\caption{Architecture of the \texttt{jssp} package. Arrows denote ``uses''. Every solver returns a
+\texttt{Result} whose schedule is checked and evaluated by the central \texttt{schedule} module;
+experiment scripts and the CLI only talk to the registry.}
+\label{fig:arch}
+\end{figure}
+
+\Cref{fig:arch} shows the module structure. The requirements of task 1.2 map onto it as follows.
+
+\paragraph{(a) Plug-and-play algorithms -- Strategy + Registry.}
+Every algorithm is a subclass of \texttt{Solver} with the single entry point
+\texttt{solve(instance) -> Result} (Strategy pattern \cite{gamma1994}). A decorator
+\texttt{@register("tabu\_search")} enters the class into a registry, and
+\texttt{make\_solver(name, **params)} acts as factory. Adding an algorithm therefore means adding
+one file; neither the CLI nor the experiment scripts change (open/closed principle). All
+hyper-parameters are constructor arguments, which is what makes the parameter studies of
+Parts~4--6 one-liners.
+
+\paragraph{(b) Loading instances.} \texttt{instance.py} parses any file of the course format and
+resolves short names (\texttt{ft10}) to files; the CLI accepts paths as well.
+
+\paragraph{(c) Central evaluation.} The base class calls \texttt{check\_feasible} on \emph{every}
+returned schedule (precedence, machine overlap, completeness; vectorised) and raises an error on a
+violation, so an algorithm cannot silently report an infeasible result. All objective values
+(makespan, total/maximum tardiness, number of tardy jobs, flow time, idle time, utilisation, gap to the
+lower bound) are computed in one function, which guarantees that numbers of different algorithms are
+comparable.
+
+\paragraph{(d) Visualisation.} \texttt{viz.py} draws Gantt charts and convergence curves from the
+\texttt{Schedule} and from \texttt{Result.history}. Solvers only \emph{log}
+(iteration, evaluations, time, current value, best value); they never plot. This light observer
+idea kept the algorithms free from I/O and allowed us to re-plot all figures without re-running experiments.
+
+\paragraph{Counting work.} The two evaluators (longest path on machine sequences, decoder for permutations)
+count their calls. Every metaheuristic stops on the same kind of budget (number of objective
+evaluations), which makes comparisons across algorithms fair independent of how expensive one
+iteration is.
+
+\paragraph{Performance decisions.} We profiled before optimising. One longest-path evaluation of ft10
+(100 operations) takes about 70\,µs, a decoding about 60\,µs. Vectorised numpy is used where whole
+arrays are processed at once: priority keys of all candidate operations, conflict sets, lower bounds in
+the CSP, tournament selection over the whole population, and diversity metrics. The sequential parts
+(Kahn's algorithm, decoders) are written on Python lists. Experiments run in parallel processes
+(one run per process), never threads, so runs do not influence each other's random streams.
+
+\paragraph{Testing.} A small \texttt{pytest} suite checks parsing, feasibility of every solver,
+the proven optimum of ft06, operator closure (crossover and mutation keep the multiset of genes) and
+that both representations reproduce the same makespan after conversion. The last test found a real bug:
+when machine sequences contained numpy integers, the sum of two numpy booleans in the in-degree
+computation of Kahn's algorithm silently became a logical \emph{or}, which made the evaluator
+under-estimate makespans. Internal callers were not affected, but the test made the evaluator robust.
+
+\paragraph{Reproducibility.} \texttt{environment.yml} pins the dependencies (numpy, matplotlib, pytest).
+Each experiment script (\texttt{experiments/part*.py}) writes raw results (JSON/CSV), the figures and the
+\LaTeX{} tables used in this report; seeds 0--9 are used for the 10 runs. \Cref{app:run} lists the commands.

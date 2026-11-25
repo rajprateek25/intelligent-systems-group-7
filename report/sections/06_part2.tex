@@ -1,0 +1,100 @@
+\section{Part 2 -- Constraint Satisfaction Scheduling}\label{sec:p2}
+
+\subsection{Formulation}
+We model the JSSP as a CSP exactly as the task suggests and turn it into an optimisation by a deadline:
+\begin{align*}
+\text{variables:}\quad & s_o\ \text{for every operation } o, &
+\text{domain:}\quad & D_o=\{\mathit{est}_o,\dots,\mathit{lst}_o\}\subset\mathbb N,\\
+\text{precedence:}\quad & s_o+p_o\le s_{\mathrm{next}(o)}, &
+\text{resource:}\quad & s_a+p_a\le s_b\ \lor\ s_b+p_b\le s_a\quad(\mu(a)=\mu(b)),\\
+\text{deadline:}\quad & s_o+p_o\le D, &
+\text{objective:}\quad & \min D.
+\end{align*}
+$\mathit{est}_o$ is the length of the job prefix before $o$ (head), $\mathit{lst}_o=D-p_o-q_o$ with $q_o$ the remaining work of the
+job after $o$ (tail). Domains are stored as intervals $[\mathit{est},\mathit{lst}]$, i.e.\ we maintain \emph{bounds consistency}.
+This is the standard choice in constraint-based scheduling \cite{baptiste2001}: with horizons of several thousand time units,
+explicit value sets would be large and almost all reasoning concerns the bounds anyway. Minimisation is done as in CP solvers:
+solve the CSP with $D=\Cmax^{\text{best}}-1$, and repeat until it becomes infeasible -- the last solution is then provably optimal.
+
+\paragraph{Difference to the heuristic formulation (\RQ{2.1}).} The dispatching rules of Part 1 build \emph{one} schedule
+by a sequence of irrevocable decisions and are silent about quality. The CSP describes the \emph{set} of all feasible schedules
+declaratively; the objective enters as a constraint, and the solver either finds a better schedule or proves that none exists.
+The same Giffler--Thompson step appears in both, but with a different role: in Part 1 it is a greedy rule, in the CSP it
+enumerates the branches of a complete search tree.
+
+\subsection{Two solvers}
+\paragraph{Textbook solver (\texttt{csp\_textbook}).} The algorithm of lecture VL04 applied literally: choose an unassigned
+variable (MRV = smallest domain, or a static job-wise order), try its values in ascending order, check consistency with assigned
+variables, and optionally propagate (forward checking + bounds propagation along jobs and against fixed operations on each
+machine, to a fixpoint). Values that collide with an operation already fixed on the machine are skipped in one jump.
+
+\paragraph{CSP with dominance rule (\texttt{csp\_bnb}).} The same variables and constraints, but the search only assigns
+the variables of the Giffler--Thompson conflict set and only their earliest consistent value. Because at least one optimal
+schedule is active, the search stays complete while most of the value domain is never touched. Two settings are configurable:
+
+\begin{itemize}
+\item \emph{Value ordering} -- which operation of the conflict set is tried first: \texttt{lex} (job id), SPT, MWKR or
+  \texttt{minslack} (largest $\mathit{est}_o+$ remaining job work). A good ordering finds good incumbents early, which
+  tightens the deadline $D$ for the rest of the search.
+\item \emph{Propagation} -- \texttt{none}: only the partial makespan is compared to $D$; \texttt{fc} (forward checking):
+  for every job $\max(r_j,a_{\mu})+$ remaining work $<D$, and every value is checked against $D$ via its tail;
+  \texttt{full}: additionally a one-machine bound for every machine $k$,
+  $\max\bigl(a_k,\min_{o}\mathit{est}_o\bigr)+\sum_{o}p_o+\min_o q_o<D$ over the unscheduled operations of $k$, computed for all machines
+  in one vectorised pass.
+\end{itemize}
+
+\begin{algorithm}[htbp]
+\caption{CSP branch \& bound over active schedules (\texttt{csp\_bnb})}\label{alg:bnb}
+\begin{algorithmic}[1]
+\Function{Search}{state}
+  \If{all operations assigned} \State $D\gets\Cmax-1$; store schedule \Comment{tighten the deadline}
+  \ElsIf{\Call{LowerBound}{state} $\le D$} \Comment{otherwise: domain wipe-out}
+    \State $C\gets$ Giffler--Thompson conflict set \Comment{variables that may be assigned next}
+    \For{$o\in C$ in value order}
+      \If{$\mathit{est}_o+p_o+q_o\le D$} \State assign $s_o\gets\mathit{est}_o$; \Call{Search}{state}; undo \EndIf
+    \EndFor
+  \EndIf
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Results}
+\input{tables/p2_textbook}
+\input{tables/p2_nodes}
+
+\paragraph{Generic vs.\ domain-specific search (\cref{tab:p2tb}).} On ft06 the textbook solver finds the optimum
+(55) with MRV and forward checking, but cannot prove it within 60\,s (1.9 million nodes); without propagation or with a static
+order it does not even find it. The active-schedule search proves optimality in 21\,144 nodes with forward checking and in
+\textbf{252 nodes / 0.01\,s} with full propagation -- a reduction by four orders of magnitude, using the identical model. The
+lesson for us was that the two ``textbook'' levers -- variable ordering and propagation -- are much weaker than one piece of
+problem knowledge (the dominance of active schedules). Propagation is still essential: without any bound the active search also fails.
+
+\paragraph{Propagation and value ordering (\cref{tab:p2nodes}).} On the 10$\times$5 Lawrence instances only full propagation
+proves anything (la01, la02, la05); la05 is proved in the root node because the heuristic start already meets the machine-load
+bound. The effect of the value ordering is large but not consistent: MWKR and \texttt{minslack} are best on ft06, SPT on la01,
+\texttt{lex} is the only one that proves la02, SPT the only one that proves la04 (1.3 million nodes). A good ordering helps
+mainly through the \emph{first} solutions it finds; once the incumbent is optimal, all orderings must still close the same tree.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}{0.52\linewidth}\includegraphics[width=\linewidth]{p2_anytime.pdf}\caption{best makespan over time}\end{subfigure}\hfill
+\begin{subfigure}{0.46\linewidth}\includegraphics[width=\linewidth]{p2_gantt_ft06_opt.pdf}\caption{proven optimum of ft06}\end{subfigure}
+\caption{CSP branch \& bound: anytime behaviour on larger instances and the optimal ft06 schedule.}
+\label{fig:p2any}
+\end{figure}
+
+\input{tables/p2_anytime}
+
+\subsection{Research questions}
+\RQ{2.2 -- Quality and effort compared to heuristics.} On ft06 the CSP delivers what no heuristic can, the certified optimum, at
+negligible cost. On 10$\times$10 instances it improves the heuristic start (ft10: 1074 $\to$ 1041, la16: 1054 $\to$ 986) but ends with
+gaps of 4--12\,\% after 120\,s and 3 million nodes (\cref{tab:p2any}). Measured per unit of effort, it is far behind the local search
+methods of the following parts, which reach comparable or better schedules on ft10 within a fraction of a second.
+
+\RQ{2.3 -- Influence of problem size.} Feasibility is never the problem -- every node is a consistent partial schedule and the
+heuristic start provides a solution immediately. \emph{Optimality proofs}, however, end abruptly: 36 operations are solved in milliseconds,
+50 operations only sometimes, and 100 operations not at all within our time limit. On abz7 (300 operations) the solver did not improve
+the MWKR start at all in 120\,s; depth-first search spends its time in the lowest part of the tree, where decisions have little effect on the makespan
+(\cref{fig:p2any}). The search tree grows exponentially, while our lower bounds only grow slowly in strength -- the classical reason why exact
+JSSP solvers need much stronger propagation (edge finding) and better branching on the bottleneck. For this project, the conclusion was
+to use the CSP machinery where it is strong -- small instances and as a source of certified optima for validating the other methods.

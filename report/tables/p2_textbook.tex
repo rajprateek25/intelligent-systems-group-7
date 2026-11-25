@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{ft06: textbook backtracking over start-time variables vs.\ the search restricted to active schedules (value order MWKR).}
+\label{tab:p2tb}
+\begin{tabular}{llrrrr}
+\toprule
+Variable choice & Propag. & $C_{max}$ & optimal proved & nodes & time [s] \\
+\midrule
+mrv & fc & 55 & no & 1\,892\,352 & 60.0 \\
+mrv & none & 61 & no & 4\,525\,056 & 60.0 \\
+static & fc & 60 & no & 1\,229\,312 & 60.0 \\
+static & none & 60 & no & 6\,999\,040 & 60.0 \\
+G\&T (active) & none & 55 & no & 3\,847\,680 & 60.00 \\
+G\&T (active) & fc & 55 & yes & 21\,144 & 0.46 \\
+G\&T (active) & full & 55 & yes & 252 & 0.01 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,72 @@
+\section{Part 3 -- Improvement Heuristics}\label{sec:p3}
+
+\subsection{Neighbourhoods}
+Local search works on the machine-sequence representation. We implemented five neighbourhoods in two groups:
+
+\begin{description}
+\item[Blind] \texttt{adj} (swap two adjacent operations on a random machine), \texttt{swap} (two arbitrary operations on one
+  machine) and \texttt{insert} (move one operation to another position on its machine). They follow the lecture's operator list
+  (exchange, shift) and ignore the structure of the schedule. Since \texttt{swap} and \texttt{insert} can create cycles in the
+  disjunctive graph, every candidate is evaluated and infeasible ones are discarded (``consistency check in operator use'', VL05).
+\item[Critical-path] \textbf{N1} \cite{vanlaarhoven1992} swaps any two adjacent operations of a \emph{critical block}
+  (maximal run of critical operations on one machine). \textbf{N5} \cite{nowicki1996} only swaps the first two and the last two
+  operations of each block. Both are based on two facts: a move that does not touch the critical path cannot shorten it,
+  and swapping adjacent critical operations never creates a cycle. N5 additionally drops swaps inside a block, which provably cannot
+  improve the makespan immediately.
+\end{description}
+
+The critical path is obtained from the same longest-path pass that computes the makespan (heads), by walking back from the
+last operation along tight arcs, preferring machine arcs so that blocks are as long as possible.
+
+\subsection{Algorithm and stopping criteria}
+Hill climbing starts from a Part-1 schedule (hybridisation) and repeats: generate the neighbourhood (critical: all moves;
+blind: a sample of 50 random moves), take the best (or first) accepted move, stop if no move is accepted. Configurable stopping
+criteria are a maximum number of iterations or evaluations, a time limit and a \emph{patience}: the number of iterations without
+a new best solution. For blind neighbourhoods, a sample without an improving move is not a proof of a local optimum, so patience is
+the natural criterion; for N1/N5 the neighbourhood is enumerated completely and the search stops in a true local optimum.
+Two acceptance policies are compared: \emph{strict} (only improving moves) and \emph{sideways} (also moves of equal makespan,
+which allows walking across plateaus).
+
+\subsection{Results}
+\input{tables/p3_nb_init}
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}{0.5\linewidth}\includegraphics[width=\linewidth]{p3_convergence_abz7.pdf}\caption{abz7 from SPT}\end{subfigure}\hfill
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{p3_box_random.pdf}\caption{from random starts}\end{subfigure}
+\caption{Hill climbing: convergence (evaluations on a log scale) and final quality from random starts (10 runs).}
+\label{fig:p3conv}
+\end{figure}
+
+\input{tables/p3_acceptance}
+
+\subsection{Research questions}
+\RQ{3.1 -- Neighbourhood structure and exploration.} The critical-path neighbourhoods reach the same or a better local optimum than
+the blind ones from every heuristic start, using one to two orders of magnitude fewer evaluations (ft10: 72 and 30 evaluations
+vs.\ 1\,800--2\,600; abz7: 244 and 124 vs.\ 3\,000--5\,300). The blind \texttt{swap} and \texttt{insert} neighbourhoods waste 22--63\,\% of
+their evaluations on cyclic, i.e.\ infeasible, moves -- and the share grows with instance size, because the longer the machine
+sequences, the more likely a random long-distance move contradicts a job chain. \texttt{adj} produces few infeasible moves but mostly
+neutral ones. From \emph{random} starts the picture turns: there, the large blind neighbourhoods end clearly better than N1/N5
+(abz7: insert 946 vs.\ N1 1022), because a random schedule has a very long critical path with many local optima ``along the way'',
+and a small neighbourhood stops at the first one. N5 is the smallest neighbourhood and therefore gets stuck earliest in plain hill
+climbing (ft10: 1064 vs.\ 1017 for N1) -- it was designed for tabu search, where a small, high-quality neighbourhood is exactly what is
+needed (\cref{sec:p4}).
+
+\RQ{3.2 -- Stopping criteria and acceptance.} With strict acceptance, more patience buys little: from SPT, all neighbourhoods are stuck
+at ft10 = 1017 within a few hundred evaluations. Sideways moves change this for the blind neighbourhoods if enough patience is granted
+(ft10 \texttt{insert}: 1017 $\to$ 982, abz7: 811 $\to$ 791 at patience 150), at the cost of about twice as many evaluations. For N1/N5,
+sideways acceptance has no effect: around a strict local optimum there were almost never moves of exactly equal makespan, because a critical
+swap changes the length of the critical path. The local optima of N1/N5 are ``sharp'', those of the blind operators lie on broad plateaus.
+
+\RQ{3.3 -- Influence of the initial solution.} The start solution dominates the result. The ranking of the start heuristics is
+largely preserved after hill climbing (abz7: MWKR start 769 $\to$ 753, EDD start 1042 $\to$ 1021 with N1; ft06: FIFO and MWKR reach the
+optimum 55 with N1, SPT only 72). EDD, which is good for tardiness, is a poor start for makespan optimisation. Starting from SPT instead of
+EDD improves the final makespan by about 10\,\% on ft10 and by 12--26\,\% on abz7, depending on the neighbourhood. Hill climbing is a ``polisher'', not an explorer: the quality of
+the basin you start in matters more than the operator.
+
+\RQ{3.4 -- Convergence patterns.} All curves show rapid early improvement followed by stagnation (\cref{fig:p3conv}). The critical
+neighbourhoods descend in a few large steps, because every move targets the critical path; the blind ones descend in many small steps
+spread over thousands of evaluations. Larger instances take longer to stagnate (more critical blocks, longer sequences), but the
+pattern -- fast start, early local optimum -- is the same for all sizes. First-improvement instead of best-improvement halves the
+evaluations of N1 at equal quality on ft06/ft10 and slightly worse quality on abz7 (813 vs.\ 809). The early stagnation at 9--23\,\%
+above the optimum is the motivation for metaheuristics that can leave local optima.

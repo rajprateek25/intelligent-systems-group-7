@@ -1,0 +1,38 @@
+\section{Part 6 (Optional) -- Memetic Algorithm}\label{sec:p6}
+
+\paragraph{Motivation.} Parts 4 and 5 left us with complementary methods: tabu search refines precisely but follows a single trajectory;
+the GA samples widely (its best ft10 run beat every TS run) but refines poorly. A memetic algorithm \cite{moscato1989} combines them. We chose this
+extension (``Hybrid metaheuristics'') because it needed no new model, only the two existing representations and the conversion between them.
+
+\paragraph{Design.} The GA of Part 5 with a smaller population ($P=30$, because every individual is expensive), in which each child is improved by
+tabu search with probability $p_{LS}$ for $L$ iterations (patience $L/2$). The child is decoded, converted to machine sequences, improved by
+TS on N5 and written back as a chromosome (\emph{Lamarckian} learning): the improved schedule's operations, sorted by start time, give the new gene
+order. All evaluations -- decodings and longest-path computations inside TS -- count towards the same budget as before, so the comparison is fair.
+
+\input{tables/p6_main}
+\input{tables/p6_params}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\linewidth]{p6_convergence_ft10.pdf}
+\caption{ft10: GA, tabu search and memetic algorithm at the same evaluation budget (median and range of 10 runs).}
+\label{fig:p6}
+\end{figure}
+
+\paragraph{Findings.}
+\begin{itemize}
+\item On \textbf{ft10} the memetic algorithm beats both components with the default setting (mean 954.7 vs.\ 958.8 for TS and 967.3 for the GA, best run
+  938), and the best setting of the parameter study -- few but meaningful improvements, $p_{LS}=0.1$ with 100 TS iterations -- reaches a mean of
+  \textbf{941.0} (std 10.3), i.e.\ 1.2\,\% above the optimum. This is the best result of the whole study on ft10.
+\item On \textbf{abz7} it does not: TS alone (683.4) is better than the memetic algorithm (700.1), which in turn beats the GA (710.3). With 300 operations,
+  one TS improvement costs thousands of evaluations; at our budget the memetic algorithm runs only a few dozen generations, so recombination has little
+  chance to contribute, while a single long TS trajectory can use the whole budget for refinement.
+\item The parameter study shows a balance rather than a monotone trend: improving every child ($p_{LS}=1$) or running long searches ($L=500$) spends the budget
+  on a few individuals and turns the algorithm into a restarted TS; very short searches ($L=20$) do not reach the local optimum. The best settings either
+  improve few children well or many children briefly.
+\end{itemize}
+
+\paragraph{Scalability and robustness.} The hybrid inherits the costs of both parts: the population multiplies the cost of local search. It is
+robust in the sense that it never produced a result worse than the GA, but its variance on ft10 (298) is closer to the GA's (348) than to TS's (36).
+Natural extensions would be to apply TS only to the best children, to adapt $p_{LS}$ during the run, or to use a cheaper move evaluation
+(Taillard's estimate \cite{taillard1994}) so that larger instances get more generations within the same budget.

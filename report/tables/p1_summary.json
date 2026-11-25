@@ -1,0 +1,50 @@
+{
+ "gap_heatmap": {
+  "FIFO": {
+   "order": 47.32,
+   "nondelay": 25.6,
+   "active": 25.6
+  },
+  "SPT": {
+   "order": 56.97,
+   "nondelay": 22.67,
+   "active": 57.06
+  },
+  "LPT": {
+   "order": 39.64,
+   "nondelay": 35.83,
+   "active": 47.1
+  },
+  "EDD": {
+   "order": 55.64,
+   "nondelay": 33.23,
+   "active": 56.98
+  },
+  "MWKR": {
+   "order": 39.64,
+   "nondelay": 18.82,
+   "active": 25.56
+  },
+  "RANDOM": {
+   "order": 48.82,
+   "nondelay": 26.46,
+   "active": 40.28
+  }
+ },
+ "runtime_slopes": {
+  "order": 0.893,
+  "nondelay": 0.991,
+  "active": 0.975
+ },
+ "max_runtime_ms": 10.356605999959356,
+ "best_rule_count": {
+  "MWKR/nondelay": 41,
+  "MWKR/active": 3,
+  "SPT/nondelay": 22,
+  "FIFO/active": 10,
+  "LPT/nondelay": 1,
+  "EDD/nondelay": 4
+ },
+ "mean_gap_ratio_ge3_MWKR": 0.1376002634688785,
+ "mean_gap_ratio_lt3_MWKR": 0.21078351388594907
+}

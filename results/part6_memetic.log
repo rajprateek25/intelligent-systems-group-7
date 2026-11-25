@@ -1,0 +1,21 @@
+  part6 11/110
+  part6 22/110
+  part6 33/110
+  part6 44/110
+  part6 55/110
+  part6 66/110
+  part6 77/110
+  part6 88/110
+  part6 99/110
+  part6 110/110
+main/MA|abz7 {'min': np.float64(684.0), 'max': np.float64(711.0), 'mean': np.float64(700.1), 'median': 703.0, 'var': np.float64(60.3), 'std': np.float64(7.8)}
+main/MA|ft06 {'min': np.float64(55.0), 'max': np.float64(55.0), 'mean': np.float64(55.0), 'median': 55.0, 'var': np.float64(0.0), 'std': np.float64(0.0)}
+main/MA|ft10 {'min': np.float64(938.0), 'max': np.float64(996.0), 'mean': np.float64(954.7), 'median': 951.5, 'var': np.float64(298.0), 'std': np.float64(17.3)}
+par/0.1/100|ft10 {'min': np.float64(930.0), 'max': np.float64(954.0), 'mean': np.float64(941.0), 'median': 939.0, 'var': np.float64(106.0), 'std': np.float64(10.3)}
+par/0.1/20|ft10 {'min': np.float64(948.0), 'max': np.float64(996.0), 'mean': np.float64(958.7), 'median': 955.0, 'var': np.float64(199.3), 'std': np.float64(14.1)}
+par/0.1/500|ft10 {'min': np.float64(930.0), 'max': np.float64(964.0), 'mean': np.float64(951.0), 'median': 951.5, 'var': np.float64(113.1), 'std': np.float64(10.6)}
+par/0.3/20|ft10 {'min': np.float64(930.0), 'max': np.float64(1000.0), 'mean': np.float64(960.6), 'median': 958.5, 'var': np.float64(354.3), 'std': np.float64(18.8)}
+par/0.3/500|ft10 {'min': np.float64(957.0), 'max': np.float64(990.0), 'mean': np.float64(963.7), 'median': 961.5, 'var': np.float64(91.1), 'std': np.float64(9.5)}
+par/1.0/100|ft10 {'min': np.float64(951.0), 'max': np.float64(975.0), 'mean': np.float64(962.0), 'median': 961.5, 'var': np.float64(69.6), 'std': np.float64(8.3)}
+par/1.0/20|ft10 {'min': np.float64(930.0), 'max': np.float64(966.0), 'mean': np.float64(951.1), 'median': 953.0, 'var': np.float64(99.0), 'std': np.float64(9.9)}
+par/1.0/500|ft10 {'min': np.float64(940.0), 'max': np.float64(980.0), 'mean': np.float64(964.7), 'median': 965.5, 'var': np.float64(146.2), 'std': np.float64(12.1)}

@@ -1,0 +1,50 @@
+\section{Introduction}\label{sec:intro}
+
+\paragraph{Problem.}
+An instance of the JSSP consists of a set of jobs $J=\{0,\dots,n-1\}$ and machines
+$M=\{0,\dots,m-1\}$. Job $j$ is a chain of operations $o_{j,0}\to o_{j,1}\to\dots$; operation
+$o$ needs machine $\mu(o)$ for $p_o$ time units without interruption. A schedule assigns a start
+time $s_o\ge0$ to every operation such that (i) every operation is scheduled, (ii) each machine
+processes at most one operation at a time and (iii) the operations of a job are processed in their
+given order. Unless stated otherwise, we minimise the makespan $\Cmax=\max_o(s_o+p_o)$; total
+tardiness, idle time and utilisation are recorded as secondary objectives.
+
+All instances used here (ft, la, abz, orb, swv, yn; 6$\times$6 up to 50$\times$10, i.e.\ 36 to 500
+operations) are classical benchmarks \cite{fisher1963,lawrence1984,adams1988,applegate1991,storer1992,yamada1992}.
+For each we know a proven optimum or a best known solution (BKS) from the JSPLIB collection
+\cite{jsplib}, which lets us report the relative gap $\Cmax/\mathrm{BKS}-1$ instead of raw numbers.
+
+\paragraph{Approach and guiding idea.}
+The assignment asks for six algorithm families. Implemented naively, they would be six unrelated
+programs. We instead looked for the \emph{one} design decision in each family that matters most, and
+made it a switchable parameter so that it can be measured:
+
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+Part & Method & Design decision studied \\
+\midrule
+1 & dispatching rules & priority rule \emph{vs.} generation scheme (order-based, non-delay, active) \\
+2 & CSP & generic propagation \emph{vs.} a dominance rule (active schedules) \\
+3 & hill climbing & ``blind'' neighbourhoods \emph{vs.} critical-path neighbourhoods (N1, N5) \\
+4 & SA / tabu search & control parameters; random walk vs.\ memory-based diversification \\
+5 & genetic algorithm & encoding \& decoder (semi-active vs.\ active), operators, diversity control \\
+6 & memetic algorithm & division of labour between global (GA) and local (tabu) search \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Throughout the report we use the research questions (RQ) of the assignment sheet as structure;
+each section closes with explicit answers. We do not repeat textbook material
+\cite{russell2021,pinedo2016} and concentrate on our own decisions and their justification.
+
+\paragraph{Contributions in one paragraph.}
+(1) A small, plug-and-play framework in which every algorithm returns the same schedule object
+that is checked and evaluated centrally. (2) A comparison of 6 rules $\times$ 3 generation schemes
+on all 82 instances, showing that the scheme decides as much as the rule. (3) A CSP solver that
+proves the optimum of ft06 in 252 search nodes, whereas a textbook backtracking solver over the
+same variables does not finish within one minute. (4) Evidence that critical-path neighbourhoods
+make local search both cheaper and better, and that tabu search on N5 is the strongest single-solution
+method in our study. (5) A GA in which the decoder (active vs.\ semi-active) matters more than any operator choice, and
+(6) a memetic GA--tabu hybrid that is the best method on ft10 (1.2\,\% above the optimum on average) but does not beat
+plain tabu search on the large instance at the same evaluation budget.

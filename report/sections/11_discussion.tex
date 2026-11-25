@@ -1,0 +1,65 @@
+\section{Overall Evaluation and Discussion}\label{sec:disc}
+
+\input{tables/overall}
+
+\subsection{Comparison of performance and convergence}
+\Cref{tab:overall} summarises the study. Three groups emerge. (i) \emph{Constructive and exact methods} -- dispatching rules in milliseconds with
+11--17\,\% gap; the CSP proves the optimum of ft06 but hardly improves larger instances. (ii) \emph{Hill climbing} improves a start solution
+by a few percent within a few hundred evaluations and stops. (iii) \emph{Metaheuristics} need four to five orders of magnitude more
+evaluations than a rule, but reduce the gap to 3--11\,\%; tabu search is the most effective and the most stable single method, and the memetic
+algorithm is the best method on ft10.
+
+The convergence curves of all parts share one shape: steep progress in the first $10^3$ evaluations, then slow refinement. What distinguishes the
+methods is how long the second phase remains productive. Hill climbing ends with the first phase, SA with the end of its exploration phase (unless
+reheated), and TS and the population methods keep improving until the end of the budget -- they were still improving on abz7, so the reported gaps
+there are budget-limited and not the methods' limits.
+
+\subsection{Insights}
+\begin{enumerate}
+\item \textbf{Restrict the search space before you search it.} The same idea -- only active schedules -- gave the largest single improvement in
+  three parts: it makes the CSP four orders of magnitude faster (Part 2) and the GA 55 units better on ft10 (Part 5). As a greedy rule, however, the active
+  scheme is harmful (Part 1). Dominance knowledge belongs in the search space, not in the greedy decision.
+\item \textbf{Use the structure of the objective.} Only operations on the critical path can reduce the makespan. Neighbourhoods built on that fact
+  (N1, N5) need 10--80 times fewer evaluations than blind ones and never generate infeasible moves (Part 3); they are the basis of the best methods.
+\item \textbf{Exploration must be maintained, not scheduled.} SA lost its exploration when its temperature fell; TS (through the tabu list) and the GA
+  (through duplicate removal and mutation) maintain it for the whole run. Under a fixed budget the second behaviour was consistently better.
+\item \textbf{The objective decides the best rule.} MWKR for makespan, EDD/SPT for tardiness and flow time -- a schedule that is good for the
+  makespan can be bad for customers. A multi-objective extension would be the natural next step.
+\end{enumerate}
+
+\subsection{Strengths and weaknesses of our approaches}
+\begin{center}\footnotesize
+\begin{tabular}{p{2.6cm}p{6cm}p{6cm}}
+\toprule
+Method & Strengths & Weaknesses \\
+\midrule
+Dispatching rules & instant, deterministic, easy to explain; good start solutions & 11--57\,\% gap; best rule depends on objective and instance \\
+CSP B\&B & proofs of optimality; anytime; declarative model & exponential search; weak bounds beyond 50 operations; Python speed \\
+Hill climbing & very cheap with N1/N5; simple & stops in the first local optimum; quality set by the start \\
+Simulated annealing & simple, any neighbourhood; good with reheating & high variance; sensitive to the cooling schedule; freezes early \\
+Tabu search & best and most stable single method; few parameters & depends on N5 (problem-specific); small neighbourhood can stall \\
+GA & feasible by construction; parallel exploration; best single runs & more parameters; slower convergence; weaker refinement \\
+Memetic & best on ft10; combines exploration and refinement & expensive per generation; did not beat TS on abz7 at our budget \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Threats to validity and limitations}
+\begin{itemize}
+\item \emph{Budgets.} All conclusions about metaheuristics hold for our evaluation budgets (20k/60k/120k). With larger budgets, the ranking of GA and memetic
+  algorithm on abz7 might change. Equal \emph{evaluations} are fair to the algorithmic idea, but ignore the different overhead per evaluation (a TS move
+  evaluation and a GA decoding both cost $O(nm)$, so the difference is small, as the runtimes confirm).
+\item \emph{Parameter tuning} was done on ft10 only and applied to all instances. The parameter studies vary one factor at a time, so interactions
+  are not covered.
+\item \emph{Statistics.} With 10 runs, differences smaller than about one standard deviation (e.g.\ between mutation operators) should not be
+  interpreted; we did not run significance tests.
+\item \emph{Synthetic due dates} make the tardiness analysis internal to this report.
+\end{itemize}
+
+\section{Conclusion}
+We built a modular JSSP system and used it to compare constructive, exact and metaheuristic methods on a common basis. The most important lesson
+is that the effectiveness of every method family depended on the same two pieces of problem knowledge: the dominance of active schedules and the
+role of the critical path. Generic mechanisms (backtracking, blind moves, random-key encodings) are general, but the problem-specific variants were
+better by orders of magnitude in effort or by several percent in quality. Tabu search on N5 is the method we would recommend for makespan
+minimisation, and a memetic combination with a GA is worthwhile when enough budget per instance is available. Future work: stronger CSP propagation
+(edge finding), fast move evaluation for TS, and a multi-objective treatment of makespan and tardiness.

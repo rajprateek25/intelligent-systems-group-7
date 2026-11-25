@@ -1,0 +1,78 @@
+\section{Part 4 -- Single-Solution Metaheuristics}\label{sec:p4}
+
+Part 3 showed that hill climbing stops 9--23\,\% above the optimum in a local optimum. We implemented two ways of leaving it,
+which represent the two basic ideas named in the lecture: \emph{randomised} acceptance of worse solutions (simulated annealing)
+and \emph{memory} (tabu search). Both reuse the neighbourhoods, the start solution and the stopping criteria of Part 3.
+
+\subsection{Simulated annealing}
+\begin{description}
+\item[Neighbourhood generation] one random move of the chosen neighbourhood per iteration (default N1, so every candidate is feasible
+  and touches the critical path).
+\item[Acceptance criterion] Metropolis: a move with $\Delta=\Cmax'-\Cmax>0$ is accepted with probability $e^{-\Delta/T}$
+  \cite{kirkpatrick1983}.
+\item[Control schedule] $T_0$ is \emph{calibrated per instance}: we sample 50 random moves, average the positive $\Delta$ and set
+  $T_0=-\bar\Delta/\ln p_0$, so that an average worsening move is initially accepted with probability $p_0$. A fixed $T_0$ would mean
+  very different things on ft06 ($\Delta\approx5$) and abz7 ($\Delta\approx30$). Cooling is geometric ($T\gets\alpha T$ every $nm/2$
+  iterations), linear to $T_{\min}$ over the budget, or Lundy--Mees $T\gets T/(1+\beta T)$ \cite{lundy1986}; optionally the temperature
+  is reset to $T_0/2$ after 3\,000 iterations without a new best solution (\emph{reheating}).
+\end{description}
+
+\subsection{Tabu search}
+\begin{description}
+\item[Neighbourhood] the complete N5 neighbourhood (default) or N1; the best admissible move is taken even if it is worse.
+\item[Tabu list] after swapping $(a,b)$ the reverse swap $(b,a)$ is tabu for a tenure $L$, either fixed or drawn uniformly from $[8,14]$
+  for every move (a dynamic list as in \cite{taillard1994}). We store move \emph{attributes}, not complete solutions: storing solutions
+  would be memory-intensive and would hardly forbid anything, because the same schedule is rarely revisited exactly.
+\item[Aspiration] a tabu move is allowed if it yields a new best solution. If all moves are tabu, a random one is executed, as proposed
+  by Nowicki and Smutnicki \cite{nowicki1996}.
+\end{description}
+
+\subsection{Results}
+\input{tables/p4_main}
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}{0.5\linewidth}\includegraphics[width=\linewidth]{p4_trajectory_ft10.pdf}\caption{current vs.\ best, ft10}\end{subfigure}\hfill
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{p4_convergence_abz7.pdf}\caption{best-so-far, abz7}\end{subfigure}
+\caption{Search behaviour of SA and TS. Left: the SA run (seed 0) freezes after a few thousand evaluations, while the current solution of TS keeps moving.}
+\label{fig:p4traj}
+\end{figure}
+
+\input{tables/p4_params}
+
+\subsection{Research questions}
+\RQ{4.1 -- Influence of hyper-parameters.} For SA, the decisive quantity is not a single parameter but the \emph{total amount of time spent at
+useful temperatures}. If $T$ drops too early ($\alpha=0.9$, or $p_0=0.05$), SA degenerates into hill climbing and stops at the
+hill-climbing local optimum (ft10: 1017 with $p_0=0.05$ in all 10 runs). If it stays too high ($p_0=0.9$), the walk is random for too long and
+the remaining budget is too short to converge (mean 1019). The best fixed setting was $\alpha=0.98$, $p_0=0.5$ (mean 979). Linear cooling,
+which spends more time at medium temperatures (14.8\,\% of iterations accept a worse solution vs.\ 1.2\,\% for geometric), is slightly better
+(973); Lundy--Mees cools too fast for our budget. The clearly best variant was \emph{geometric cooling with reheating} (mean 955.4, std 9.9),
+i.e.\ restarting the exploration from the current region instead of letting it freeze.
+
+For tabu search, the tenure shows a sharp lower threshold: with $L\le3$ the search cycles between a few solutions and never leaves
+the hill-climbing optimum (1017 in all runs). $L=6$--$10$ works well, longer lists forbid too much of the small N5 neighbourhood and the
+quality drops again ($L=40$: 993). The randomised tenure $\mathcal U[8,14]$ gives the same mean as the best fixed value but halves the
+standard deviation (6.0 vs.\ 11.7): randomising the tenure breaks the regular cycles a fixed tenure can still produce. Computational cost per
+iteration is independent of $\alpha$ or $L$; it is the neighbourhood size that matters -- one SA iteration costs one evaluation, one TS iteration
+on ft10 about five (N5) or ten (N1).
+
+\RQ{4.2 -- Exploration vs.\ exploitation.} \Cref{fig:p4traj} contradicted our expectation. We expected SA to be the explorer and TS the
+exploiter. In fact, with the default schedule SA explores only during the first few thousand evaluations; after that, the temperature is so low
+that its current solution freezes in a local optimum (seed 0: about 1010 on ft10), and the remaining 50\,000 evaluations are spent without any
+progress. TS, in contrast, never freezes: because it must take the best \emph{non-tabu} move even when every move is worse, its current
+solution keeps oscillating 5--20\,\% above the best one for the whole run, and it keeps finding new best solutions late in the search. Memory forces
+exploration at a constant rate, while SA's exploration is tied to a schedule that ends too early. This also explains why reheating is the best
+SA variant: it restores exploration whenever the search has stagnated. The neighbourhood matters for both: SA with blind neighbourhoods is
+35--61 makespan units worse than with N1, because most random blind moves are irrelevant or infeasible.
+
+\RQ{4.3 -- Consistency over runs.} TS is much more stable: on ft10 its variance is 36 compared with 488 for SA, on abz7 18 vs.\ 361. TS finds the
+optimum of ft06 in all 10 runs, SA in none (best 57). SA's result depends strongly on the random walk in the early phase, TS's search is
+deterministic apart from the tenure draws and tie breaking. For a practitioner, the stability of TS is as valuable as its better mean: a single
+TS run is representative, a single SA run is not.
+
+\RQ{4.4 -- Comparison to local search.} Both metaheuristics clearly beat hill climbing at every size (\cref{tab:p4main}): on ft10 the mean gap
+drops from 9.4\,\% (HC) to 5.3\,\% (SA) and 3.1\,\% (TS), on abz7 from 24.6\,\% to 11.4\,\% and 4.2\,\%. The price is the budget: hill climbing
+stops after a few hundred to a few thousand evaluations, the metaheuristics use the full 20k--120k. On the small instance the difference
+is the step from ``good'' to ``optimal'', on the large one it grows to a factor of six in gap, because large instances have many more local optima
+in which hill climbing can get stuck. The comparison of SA and TS at the same budget shows that using structure (the critical blocks) and memory
+is more efficient than randomness: TS is the best single-solution method on all three instances.

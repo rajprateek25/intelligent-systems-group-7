@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Search nodes needed to find \emph{and prove} the optimum (time limit 60\,s). $^\dagger$: limit hit, makespan of the best schedule found shown in brackets.}
+\label{tab:p2nodes}
+\begin{tabular}{llrrrrrr}
+\toprule
+Propag. & Value order & ft06 & la01 & la02 & la03 & la04 & la05 \\
+\midrule
+none & lex & (55)$^\dagger$ & (735)$^\dagger$ & (686)$^\dagger$ & (672)$^\dagger$ & (687)$^\dagger$ & (593)$^\dagger$ \\
+ & SPT & (55)$^\dagger$ & (735)$^\dagger$ & (790)$^\dagger$ & (672)$^\dagger$ & (686)$^\dagger$ & (593)$^\dagger$ \\
+ & MWKR & (55)$^\dagger$ & (686)$^\dagger$ & (817)$^\dagger$ & (672)$^\dagger$ & (695)$^\dagger$ & (593)$^\dagger$ \\
+ & minslack & (55)$^\dagger$ & (735)$^\dagger$ & (817)$^\dagger$ & (672)$^\dagger$ & (695)$^\dagger$ & (593)$^\dagger$ \\
+\midrule
+fc & lex & 23\,140 & (735)$^\dagger$ & (663)$^\dagger$ & (672)$^\dagger$ & (649)$^\dagger$ & (593)$^\dagger$ \\
+ & SPT & 33\,260 & (735)$^\dagger$ & (789)$^\dagger$ & (637)$^\dagger$ & (647)$^\dagger$ & (593)$^\dagger$ \\
+ & MWKR & 21\,144 & (666)$^\dagger$ & (817)$^\dagger$ & (672)$^\dagger$ & (695)$^\dagger$ & (593)$^\dagger$ \\
+ & minslack & 21\,152 & (735)$^\dagger$ & (817)$^\dagger$ & (672)$^\dagger$ & (695)$^\dagger$ & (593)$^\dagger$ \\
+\midrule
+full & lex & 636 & (706)$^\dagger$ & 261\,088 & (605)$^\dagger$ & (598)$^\dagger$ & 1 \\
+ & SPT & 604 & 3\,741 & (656)$^\dagger$ & (605)$^\dagger$ & 1\,310\,041 & 1 \\
+ & MWKR & 252 & 8\,868 & (656)$^\dagger$ & (624)$^\dagger$ & (590)$^\dagger$ & 1 \\
+ & minslack & 251 & 9\,002 & (656)$^\dagger$ & (624)$^\dagger$ & (590)$^\dagger$ & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}

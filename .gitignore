@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# LaTeX build artefacts (keep main.bbl and the compiled PDF)
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
+report/*.blg
+report/main.pdf
+
+# Scratch output from ad-hoc CLI runs (e.g. --gantt ft06.png inside src/)
+src/*.png
+src/*.pdf
+src/*.json
+
+# Office lock files
+~$*

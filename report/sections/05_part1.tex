@@ -1,0 +1,120 @@
+\section{Part 1 -- Constructive Heuristics}\label{sec:p1}
+
+\subsection{Approach: rule $\times$ scheme}
+A dispatching heuristic answers two questions: \emph{which} operation is preferred (the priority rule) and
+\emph{among which} operations the rule may choose (the schedule generation scheme). The lecture (VL03)
+presents both order-based and time-based decompositions; in the literature, rules are usually embedded in the
+Giffler--Thompson framework \cite{giffler1960}. Because these choices are usually mixed up when rules are compared,
+we implemented them independently and evaluated all combinations.
+
+\begin{algorithm}[htbp]
+\caption{Giffler--Thompson schedule generation with a priority rule (our \texttt{Dispatcher})}\label{alg:gt}
+\begin{algorithmic}[1]
+\State $S \gets$ first operation of every job;\quad $r_j\gets0$ (job ready), $a_k\gets0$ (machine ready)
+\While{$S\neq\emptyset$}
+  \State $\mathit{est}_o \gets \max(r_{j(o)}, a_{\mu(o)})$ for all $o\in S$ \Comment{vectorised over $S$}
+  \If{scheme = non-delay} $C\gets\{o\in S:\mathit{est}_o=\min_{S}\mathit{est}\}$
+  \Else\ \Comment{active} $o^*\gets\arg\min_{S}(\mathit{est}_o+p_o)$;\ $C\gets\{o\in S:\mu(o)=\mu(o^*),\ \mathit{est}_o<\mathit{est}_{o^*}+p_{o^*}\}$
+  \EndIf
+  \State choose $o\in C$ with the smallest rule key (ties: smaller job id); schedule at $\mathit{est}_o$
+  \State update $r_{j(o)}, a_{\mu(o)}$; replace $o$ in $S$ by its job successor
+\EndWhile
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Rules.} FIFO (the job that has been waiting longest, i.e.\ smallest $r_j$), SPT (shortest $p_o$), EDD
+(earliest job due date), plus three rules we added as reference points: MWKR (most work remaining, a classic
+makespan rule \cite{panwalkar1977}), LPT (the ``opposite'' of SPT, as a sanity check) and RANDOM (10 runs) as a
+baseline that any sensible rule must beat. In the \emph{order-based} scheme (ISIS-style, VL03) whole jobs are sorted
+by the rule (FIFO = file order, SPT = total job work, EDD = due date) and inserted job by job into the earliest
+fitting machine gaps. In this scheme LPT and MWKR coincide because both sort by total job work.
+
+\subsection{Results}
+\input{tables/p1_core_makespan}
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}{0.43\linewidth}\includegraphics[width=\linewidth]{p1_gap_heatmap.pdf}\caption{rule $\times$ scheme}\label{fig:p1heat}\end{subfigure}\hfill
+\begin{subfigure}{0.55\linewidth}\includegraphics[width=\linewidth]{p1_gap_by_size.pdf}\caption{non-delay scheme by size class}\label{fig:p1size}\end{subfigure}
+\caption{Mean gap to the BKS over all 82 instances.}
+\end{figure}
+
+\Cref{tab:p1core} and \cref{fig:p1heat} lead to three observations.
+
+\textbf{(1) The scheme matters as much as the rule.} Over all 82 instances, the order-based scheme is the worst
+for every rule (mean gap 40--57\,\%), and -- counter-intuitively -- the \emph{active} scheme is worse than the
+non-delay scheme for every rule except FIFO (SPT: 57.1\,\% vs.\ 22.7\,\%; non-delay is better on 81 of 82 instances).
+The explanation lies in the conflict set: the active scheme allows the rule to pick an operation that
+starts later than the earliest possible one and thereby leaves the machine idle. A rule such as SPT, which
+ignores time, uses this freedom badly; it keeps a machine waiting for a short operation that is not yet ready. The
+active scheme is valuable as a \emph{search space} (every optimal schedule can be generated, \cref{sec:p2}),
+but not as a greedy construction.
+
+\textbf{(2) FIFO is scheme-invariant.} FIFO produced identical schedules in both Giffler--Thompson schemes on
+81 of 82 instances. Since $\mathit{est}_o=\max(r_{j(o)},a_{\mu(o)})$, the operation with the smallest job-ready time on a
+machine also has the smallest earliest start there; FIFO therefore never uses the ``delay'' the active scheme offers.
+
+\textbf{(3) For the makespan MWKR is the best rule}, with a mean gap of 18.8\,\% (non-delay) and the best result
+on 41 of 82 instances, followed by SPT (22.7\,\%). Even the best of all rule/scheme combinations per instance still leaves
+14.9\,\% on average -- the motivation for Parts 2--6. EDD and LPT are not better than RANDOM (26.5\,\%) for the makespan.
+
+\input{tables/p1_objectives}
+
+\paragraph{Other objectives (\cref{tab:p1obj}).} The ranking depends on the objective. EDD minimises total
+tardiness on 55 of 82 instances and SPT on 24, while MWKR -- best for makespan -- has the largest tardiness
+(mean $\sum T_j$ over all instances: EDD 10\,753, SPT 11\,492, FIFO 20\,284, MWKR 20\,777). SPT and EDD give mean flow
+times of almost exactly the lower bound (ratio 1.01), MWKR and FIFO about 20\,\% more. The reason is the same in all
+cases: MWKR finishes long jobs early to shorten the critical tail, which keeps short jobs waiting.
+Utilisation mirrors the makespan, since total processing time is constant: $U = \sum p_o/(m\Cmax)$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{p1_gantt_ft06.pdf}
+\caption{ft06, non-delay schedules of four rules (colour = job, red dashed line = makespan).}
+\label{fig:p1gantt}
+\end{figure}
+
+\subsection{Research questions}
+\RQ{1.1 -- Influence on quality and utilisation.} See observations (1)--(3): MWKR $<$ SPT $<$ FIFO $\approx$ RANDOM $<$
+EDD $<$ LPT for makespan, with the order of EDD/SPT reversed for tardiness. Utilisation is $\sum p/(m\Cmax)$ and
+therefore ranks identically to makespan; it is low in absolute terms (55--63\,\% on average) because many machines idle at the
+beginning and the end of a schedule.
+
+\RQ{1.2 -- Complexity and runtime.} One step of \cref{alg:gt} touches $n$ candidates; with $nm$ steps the
+complexity is $O(n^2m)$ (order-based: $O(nm\cdot n)$ in the worst case because of the gap search). Measured over all 82
+instances, the runtime grows with a log--log slope of 0.89--0.99 in the number of operations
+(\cref{fig:p1runtime}), i.e.\ practically linearly: with $n\le50$ the vectorised $O(n)$ step is dominated by constant numpy
+overhead. The slowest heuristic needs about 10\,ms on swv (500 operations). Runtime is irrelevant at this scale; quality is not.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}{0.48\linewidth}\includegraphics[width=\linewidth]{p1_runtime.pdf}\caption{runtime vs.\ size}\label{fig:p1runtime}\end{subfigure}\hfill
+\begin{subfigure}{0.48\linewidth}\includegraphics[width=\linewidth]{p1_gap_vs_ratio.pdf}\caption{gap vs.\ jobs/machines}\label{fig:p1ratio}\end{subfigure}
+\caption{Scaling of the dispatching rules (all 82 instances).}
+\end{figure}
+
+\RQ{1.3 -- Design principles for extensibility.} Separating rule and scheme was the most useful decision: six rules and three
+schemes are 9 small components instead of 18 heuristics. On the system level the Strategy/Registry design of \cref{sec:impl}
+made it possible to add the CSP solver, three metaheuristics and the memetic algorithm later without changing any existing
+file except the package import list.
+
+\RQ{1.4 -- Trends across sizes.} The gap does not grow monotonically with size (\cref{fig:p1size}); it depends on the
+\emph{structure}. Instances with many jobs per machine (ratio $n/m\ge3$, e.g.\ la31--35, swv11--20) are easier
+for MWKR (mean gap 13.8\,\% vs.\ 21.1\,\% for $n/m<3$, \cref{fig:p1ratio}): their optimum is close to the machine-load
+bound, so any rule that keeps the bottleneck machine busy is good. The swv instances are the exception: they were
+constructed to be hard \cite{storer1992} and rules perform poorly at every size.
+
+\RQ{1.5 -- Structurally different schedules.} \Cref{fig:p1gantt} and the idle-time profile of ft10 in \cref{fig:p1idle}
+show that the rules leave most idle time on \emph{the same} machines (M4--M9 on ft10), but in different amounts and
+at different places: in the Gantt charts, SPT postpones the long operations, so the end of the schedule is dominated by a few
+long jobs, while MWKR starts long jobs first and ends with a denser block of short operations. This has two consequences for Parts 3--5: (a) the makespan is determined by a few machines, so
+improvement methods should focus on the critical path rather than on random changes; (b) since different rules
+produce structurally different schedules, a population seeded with several rules is more diverse than one seeded with
+the best rule only -- which is why the GA in Part 5 is seeded with SPT, MWKR, FIFO, EDD and randomised schedules.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\linewidth]{p1_idle_ft10.pdf}
+\caption{ft10: idle time per machine before its last operation (non-delay; makespan in legend).}
+\label{fig:p1idle}
+\end{figure}

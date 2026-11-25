@@ -1,0 +1,542 @@
+{
+"bnb/none/lex|ft06": [
+55,
+4303872,
+false,
+60.0
+],
+"bnb/none/MWKR|ft06": [
+55,
+3847680,
+false,
+60.0
+],
+"bnb/none/minslack|ft06": [
+55,
+3817472,
+false,
+60.0
+],
+"bnb/none/SPT|ft06": [
+55,
+3992832,
+false,
+60.0
+],
+"bnb/fc/lex|ft06": [
+55,
+23140,
+true,
+0.47
+],
+"bnb/fc/MWKR|ft06": [
+55,
+21144,
+true,
+0.46
+],
+"bnb/full/SPT|ft06": [
+55,
+604,
+true,
+0.03
+],
+"bnb/full/lex|ft06": [
+55,
+636,
+true,
+0.04
+],
+"bnb/full/minslack|ft06": [
+55,
+251,
+true,
+0.01
+],
+"bnb/full/MWKR|ft06": [
+55,
+252,
+true,
+0.01
+],
+"bnb/fc/minslack|ft06": [
+55,
+21152,
+true,
+0.53
+],
+"bnb/fc/SPT|ft06": [
+55,
+33260,
+true,
+0.72
+],
+"bnb/none/lex|la01": [
+735,
+4023552,
+false,
+60.0
+],
+"bnb/none/SPT|la01": [
+735,
+4327936,
+false,
+60.0
+],
+"bnb/none/MWKR|la01": [
+686,
+3648768,
+false,
+60.0
+],
+"bnb/none/minslack|la01": [
+735,
+3596544,
+false,
+60.01
+],
+"bnb/fc/SPT|la01": [
+735,
+3338752,
+false,
+60.0
+],
+"bnb/fc/lex|la01": [
+735,
+3255552,
+false,
+60.0
+],
+"bnb/fc/MWKR|la01": [
+666,
+3080704,
+false,
+60.0
+],
+"bnb/full/SPT|la01": [
+666,
+3741,
+true,
+0.14
+],
+"bnb/fc/minslack|la01": [
+735,
+2862848,
+false,
+60.0
+],
+"bnb/full/MWKR|la01": [
+666,
+8868,
+true,
+0.26
+],
+"bnb/full/minslack|la01": [
+666,
+9002,
+true,
+0.36
+],
+"bnb/full/lex|la01": [
+706,
+1750272,
+false,
+60.0
+],
+"bnb/none/lex|la02": [
+686,
+3889920,
+false,
+60.0
+],
+"bnb/none/SPT|la02": [
+790,
+3792384,
+false,
+60.0
+],
+"bnb/none/MWKR|la02": [
+817,
+3827712,
+false,
+60.0
+],
+"bnb/none/minslack|la02": [
+817,
+3943424,
+false,
+60.01
+],
+"bnb/fc/lex|la02": [
+663,
+3653888,
+false,
+60.0
+],
+"bnb/fc/SPT|la02": [
+789,
+3565312,
+false,
+60.0
+],
+"bnb/fc/MWKR|la02": [
+817,
+3162368,
+false,
+60.01
+],
+"bnb/full/lex|la02": [
+655,
+261088,
+true,
+9.03
+],
+"bnb/fc/minslack|la02": [
+817,
+3190528,
+false,
+60.0
+],
+"bnb/full/SPT|la02": [
+656,
+1823488,
+false,
+60.0
+],
+"bnb/full/MWKR|la02": [
+656,
+1707008,
+false,
+60.01
+],
+"bnb/full/minslack|la02": [
+656,
+1671424,
+false,
+60.0
+],
+"bnb/none/lex|la03": [
+672,
+5168384,
+false,
+60.0
+],
+"bnb/none/SPT|la03": [
+672,
+4109568,
+false,
+60.0
+],
+"bnb/none/MWKR|la03": [
+672,
+4378368,
+false,
+60.0
+],
+"bnb/none/minslack|la03": [
+672,
+4848896,
+false,
+60.0
+],
+"bnb/fc/lex|la03": [
+672,
+3950336,
+false,
+60.0
+],
+"bnb/fc/SPT|la03": [
+637,
+3577088,
+false,
+60.0
+],
+"bnb/fc/MWKR|la03": [
+672,
+3418624,
+false,
+60.0
+],
+"bnb/fc/minslack|la03": [
+672,
+3617536,
+false,
+60.0
+],
+"bnb/full/lex|la03": [
+605,
+1224704,
+false,
+60.0
+],
+"bnb/full/SPT|la03": [
+605,
+1234432,
+false,
+60.03
+],
+"bnb/full/MWKR|la03": [
+624,
+1201920,
+false,
+60.0
+],
+"bnb/full/minslack|la03": [
+624,
+1270272,
+false,
+60.0
+],
+"bnb/none/lex|la04": [
+687,
+3435008,
+false,
+60.0
+],
+"bnb/none/SPT|la04": [
+686,
+3779328,
+false,
+60.0
+],
+"bnb/none/MWKR|la04": [
+695,
+4214272,
+false,
+60.0
+],
+"bnb/none/minslack|la04": [
+695,
+4027392,
+false,
+60.0
+],
+"bnb/fc/lex|la04": [
+649,
+3712256,
+false,
+60.0
+],
+"bnb/fc/SPT|la04": [
+647,
+3351808,
+false,
+60.0
+],
+"bnb/fc/MWKR|la04": [
+695,
+3744768,
+false,
+60.0
+],
+"bnb/fc/minslack|la04": [
+695,
+3649792,
+false,
+60.0
+],
+"bnb/full/SPT|la04": [
+590,
+1310041,
+true,
+45.57
+],
+"bnb/full/lex|la04": [
+598,
+1762560,
+false,
+60.0
+],
+"bnb/full/MWKR|la04": [
+590,
+1773056,
+false,
+60.01
+],
+"bnb/full/minslack|la04": [
+590,
+1780224,
+false,
+60.01
+],
+"bnb/none/lex|la05": [
+593,
+4079616,
+false,
+60.0
+],
+"bnb/none/SPT|la05": [
+593,
+4134400,
+false,
+60.0
+],
+"bnb/none/MWKR|la05": [
+593,
+3987712,
+false,
+60.0
+],
+"bnb/none/minslack|la05": [
+593,
+3720960,
+false,
+60.0
+],
+"bnb/fc/lex|la05": [
+593,
+3542016,
+false,
+60.0
+],
+"bnb/full/lex|la05": [
+593,
+1,
+true,
+0.0
+],
+"bnb/full/SPT|la05": [
+593,
+1,
+true,
+0.0
+],
+"bnb/full/MWKR|la05": [
+593,
+1,
+true,
+0.0
+],
+"bnb/full/minslack|la05": [
+593,
+1,
+true,
+0.0
+],
+"bnb/fc/SPT|la05": [
+593,
+3435264,
+false,
+60.0
+],
+"bnb/fc/MWKR|la05": [
+593,
+3480576,
+false,
+60.0
+],
+"bnb/fc/minslack|la05": [
+593,
+3283712,
+false,
+60.01
+],
+"tb/mrv/fc|ft06": [
+55,
+1892352,
+false,
+60.01
+],
+"tb/mrv/none|ft06": [
+61,
+4525056,
+false,
+60.01
+],
+"tb/static/fc|ft06": [
+60,
+1229312,
+false,
+60.01
+],
+"tb/static/none|ft06": [
+60,
+6999040,
+false,
+60.0
+],
+"any/MWKR|ft10": [
+1041,
+3256576,
+false,
+120.01
+],
+"any/minslack|ft10": [
+1041,
+3332352,
+false,
+120.01
+],
+"any/MWKR|la16": [
+986,
+3201536,
+false,
+120.01
+],
+"any/minslack|la16": [
+986,
+3292160,
+false,
+120.01
+],
+"any/MWKR|la17": [
+839,
+3429632,
+false,
+120.01
+],
+"any/minslack|la17": [
+839,
+3527424,
+false,
+120.0
+],
+"any/MWKR|la18": [
+934,
+3540736,
+false,
+120.0
+],
+"any/minslack|la18": [
+935,
+3478784,
+false,
+120.01
+],
+"any/MWKR|la19": [
+940,
+3237632,
+false,
+120.0
+],
+"any/minslack|la19": [
+931,
+3024384,
+false,
+120.01
+],
+"any/MWKR|la20": [
+956,
+3115776,
+false,
+120.0
+],
+"any/minslack|la20": [
+956,
+3013120,
+false,
+120.01
+],
+"any/MWKR|abz7": [
+769,
+2949888,
+false,
+120.0
+],
+"any/minslack|abz7": [
+769,
+3027200,
+false,
+120.0
+]
+}

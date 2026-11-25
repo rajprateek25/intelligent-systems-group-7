@@ -1,0 +1,39 @@
+\section{Evaluation Setup}\label{sec:setup}
+
+\paragraph{Instances.} Following the assignment, all algorithms are benchmarked on a small, a medium
+and a large instance:
+\begin{center}\small
+\begin{tabular}{lllrrl}
+\toprule
+Class & Instance & Size $n\times m$ & ops & BKS & Why this instance \\
+\midrule
+small  & ft06 & 6$\times$6   & 36  & 55 (opt.)  & exact methods can prove optimality \\
+medium & ft10 & 10$\times$10 & 100 & 930 (opt.) & the ``notorious'' instance, unsolved for 25 years \\
+large  & abz7 & 20$\times$15 & 300 & 656 (opt.) & large \emph{and} hard: lower bound far below BKS \\
+\bottomrule
+\end{tabular}
+\end{center}
+We deliberately did not choose one of the 30$\times$10 Lawrence instances as ``large'': their optimum equals
+the trivial machine-load bound, so nearly every method finds good solutions and they discriminate badly
+(see the job/machine-ratio analysis in \cref{sec:p1}). Where a research question is about scaling, we use
+additional instances: all 82 instances for the constructive heuristics, and the series la01 (10$\times$5),
+la16 (10$\times$10), la21 (15$\times$10), la26 (20$\times$10), la31 (30$\times$10) and swv11 (50$\times$10) for the GA vs.\ tabu search.
+
+\paragraph{Budgets and runs.} Deterministic methods are run once (dispatching rules three times, the minimum
+runtime is reported). Every stochastic method is run 10 times with seeds 0--9; we report minimum,
+maximum, mean, median and (sample) variance as required. Metaheuristics receive the same budget of
+objective-function evaluations: 20\,000 (ft06), 60\,000 (ft10) and 120\,000 (abz7). An evaluation is one
+longest-path computation or one chromosome decoding; both cost $O(nm)$. Exact CSP search is limited by time
+(60\,s on small, 120\,s on larger instances).
+
+\paragraph{Start solutions.} Unless stated otherwise, single-solution methods start from the SPT
+schedule (non-delay scheme). We did not pick the best rule on purpose: the interesting question is how much
+the improvement methods add, and an already strong start would hide that.
+
+\paragraph{Hardware and software.} All experiments ran in a Linux container with 4 CPU cores, Python 3.13,
+numpy 2 and matplotlib 3.11; four runs were executed in parallel. Runtimes are therefore indicative only.
+
+\paragraph{Metrics.} Makespan and gap to BKS are the primary metrics. For constructive heuristics we also
+report total tardiness, number of tardy jobs, mean flow time and machine utilisation
+$U=\sum_o p_o/(m\cdot\Cmax)$. For the GA we additionally record population diversity
+(standard deviation of fitness, share of distinct genotypes, mean normalised Hamming distance of random pairs).

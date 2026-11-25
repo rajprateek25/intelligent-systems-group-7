@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{GA vs.\ the single-solution metaheuristics of Part 4 at the same evaluation budget (10 runs each).}
+\label{tab:p5vs}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Inst. & Alg. & min & max & mean & median & var & gap \% & time [s] \\
+\midrule
+ft06 & GA & 55 & 55 & 55.0 & 55.0 & 0.0 & 0.00 & 0.6 \\
+ & SA & 57 & 61 & 58.2 & 57.5 & 2.6 & 5.82 & 0.7 \\
+ & TS & 55 & 55 & 55.0 & 55.0 & 0.0 & 0.00 & 0.6 \\
+\midrule
+ft10 & GA & 940 & 997 & 967.3 & 965.5 & 347.6 & 4.01 & 4.1 \\
+ & SA & 945 & 1015 & 979.3 & 971.0 & 488.2 & 5.30 & 4.8 \\
+ & TS & 949 & 970 & 958.8 & 958.5 & 36.4 & 3.10 & 3.5 \\
+\midrule
+abz7 & GA & 700 & 723 & 710.3 & 709.5 & 68.2 & 8.28 & 22.2 \\
+ & SA & 702 & 765 & 730.7 & 728.0 & 360.5 & 11.39 & 26.4 \\
+ & TS & 677 & 690 & 683.4 & 684.5 & 18.0 & 4.18 & 20.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
