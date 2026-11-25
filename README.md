@@ -31,6 +31,7 @@ results/              raw results of every run (JSON + CSV)
 report/               LaTeX sources and the compiled report (Report_Group7_JSSP.pdf)
 presentation/         interim presentation (Parts 1 and 2)
 tests/                pytest sanity tests
+parts/                one README per assignment part (index into the code, results and report)
 ```
 
 ## Setup
@@ -55,7 +56,8 @@ python -m jssp solve ft10 --algo genetic_algorithm -p max_evals=60000 -p crossov
 python -m jssp solve abz7 --algo memetic -p max_evals=120000 --seed 0 --gantt abz7.png
 ```
 
-See `TESTING.md` for a step-by-step test guide.
+See `SETUP.md` for the full setup guide, `parts/` for one README per assignment part,
+`TESTING.md` for a step-by-step test guide and `SUBMISSION.md` for the hand-in checklist.
 
 ## Reproducing all results of the report
 
