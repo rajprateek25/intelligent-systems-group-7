@@ -1,12 +1,12 @@
 \section{Running the Software}\label{app:run}
 {\small\begin{verbatim}
 conda env create -f environment.yml && conda activate is-jssp-group7
-python -m pytest -q tests                      # sanity tests
-cd src && python -m jssp solve ft10 --algo tabu_search -p max_evals=60000 --seed 1
-python experiments/part1_heuristics.py         # ... part2_csp.py ... part6_memetic.py
-python experiments/<script>.py --analyse       # rebuild tables/figures from stored results
+python -m pytest -q                            # all tests (core + one file per part)
+python -m jssp solve ft10 --algo tabu_search -p max_evals=60000 --seed 1
+python part1_heuristics/experiment.py          # ... part2_csp/ ... part6_memetic/
+python part1_heuristics/experiment.py --analyse  # rebuild tables/figures from stored results
 \end{verbatim}}
-All raw results are stored in \texttt{results/part*.json} and \texttt{results/part*.csv}
+All raw results are stored in \texttt{part*/results/part*.json} and \texttt{part*/results/part*.csv}
 (one row per run, including parameters, seed, all objectives, runtime and evaluation counts).
 
 \section{Default Parameters}\label{app:params}

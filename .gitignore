@@ -23,10 +23,10 @@ report/*.synctex.gz
 report/*.blg
 report/main.pdf
 
-# Scratch output from ad-hoc CLI runs (e.g. --gantt ft06.png inside src/)
-src/*.png
-src/*.pdf
-src/*.json
+# Scratch output from ad-hoc CLI runs in the project root (e.g. --gantt ft06.png)
+/*.png
+/*.pdf
+/*.json
 
 # Office lock files
 ~$*

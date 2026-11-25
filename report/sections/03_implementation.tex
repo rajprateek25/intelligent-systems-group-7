@@ -3,7 +3,7 @@
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.92\linewidth]{architecture.pdf}
-\caption{Architecture of the \texttt{jssp} package. Arrows denote ``uses''. Every solver returns a
+\caption{Architecture: the shared \texttt{jssp} core (grey, orange) and the solvers in the part folders (green). Arrows denote ``uses''. Every solver returns a
 \texttt{Result} whose schedule is checked and evaluated by the central \texttt{schedule} module;
 experiment scripts and the CLI only talk to the registry.}
 \label{fig:arch}
@@ -16,7 +16,7 @@ Every algorithm is a subclass of \texttt{Solver} with the single entry point
 \texttt{solve(instance) -> Result} (Strategy pattern \cite{gamma1994}). A decorator
 \texttt{@register("tabu\_search")} enters the class into a registry, and
 \texttt{make\_solver(name, **params)} acts as factory. Adding an algorithm therefore means adding
-one file; neither the CLI nor the experiment scripts change (open/closed principle). All
+one file in its part folder and one import line in \texttt{jssp/algorithms.py}; neither the CLI nor the experiment scripts change (open/closed principle). All
 hyper-parameters are constructor arguments, which is what makes the parameter studies of
 Parts~4--6 one-liners.
 
@@ -55,5 +55,5 @@ computation of Kahn's algorithm silently became a logical \emph{or}, which made 
 under-estimate makespans. Internal callers were not affected, but the test made the evaluator robust.
 
 \paragraph{Reproducibility.} \texttt{environment.yml} pins the dependencies (numpy, matplotlib, pytest).
-Each experiment script (\texttt{experiments/part*.py}) writes raw results (JSON/CSV), the figures and the
+Each experiment script (\texttt{part*/experiment.py}) writes raw results (JSON/CSV, into \texttt{part*/results/}), the figures and the
 \LaTeX{} tables used in this report; seeds 0--9 are used for the 10 runs. \Cref{app:run} lists the commands.
